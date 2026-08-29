@@ -1,7 +1,11 @@
 import React from 'react'
 import { NavLink } from 'react-router-dom'
+import { MdDarkMode, MdLightMode } from "react-icons/md"
+import { useTheme } from '../context/ThemeContext'
 
 function Navbar() {
+  const { theme, toggleTheme } = useTheme();
+
   return (
     <nav>
       <NavLink to="/" end className="logo" style={{ color: "white", textDecoration: "none" }}>
@@ -25,6 +29,15 @@ function Navbar() {
           })}>
             About
           </NavLink>
+        </li>
+        <li>
+          <button
+            onClick={toggleTheme}
+            aria-label="Toggle dark mode"
+            className="theme-toggle"
+          >
+            {theme === 'light' ? <MdDarkMode /> : <MdLightMode />}
+          </button>
         </li>
       </ul>
     </nav>

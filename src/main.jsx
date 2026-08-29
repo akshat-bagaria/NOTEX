@@ -7,7 +7,7 @@ import { ThemeProvider } from './context/ThemeContext.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename="/NOTEX">
       <ThemeProvider>
         <App />
       </ThemeProvider>
